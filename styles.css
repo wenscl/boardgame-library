@@ -1,19 +1,141 @@
+/* ==========================================================================
+   LUDOTECA DESIGN SYSTEM
+   A single, cohesive, dark-first "warm wood & candlelight" system.
+   Everything downstream consumes these tokens — never hardcode raw values.
+   Sections: type · spacing · radius · icon · motion · color · elevation.
+   The default (:root) theme is the dark, cozy tabletop. `[data-theme="light"]`
+   is the warm-daylight alternate. Both share the structural scales below.
+   ========================================================================== */
+
 :root {
-  --radius-xl: 34px;
-  --radius-lg: 28px;
-  --radius-md: 20px;
+  color-scheme: dark;
+
+  /* ---- Type families (2 total) -------------------------------------- */
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  /* ---- Type scale (fluid, ~1.25 ratio) ------------------------------ */
+  --text-2xs: 0.72rem;
+  --text-xs: 0.8rem;
+  --text-sm: 0.92rem;
+  --text-base: 1rem;
+  --text-lg: 1.14rem;
+  --text-xl: clamp(1.28rem, 1.6vw, 1.55rem);
+  --text-2xl: clamp(1.55rem, 2.45vw, 2.35rem);
+  --text-3xl: clamp(1.9rem, 3vw, 2.65rem);
+  --text-4xl: clamp(2.45rem, 3.8vw, 4.05rem);
+  --text-5xl: clamp(2.5rem, 4.4vw, 4.2rem);
+  --leading-tight: 0.92;
+  --leading-snug: 1.2;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.68;
+  --tracking-eyebrow: 0.18em;
+  --tracking-wide: 0.12em;
+
+  /* ---- Spacing scale (4px base unit) -------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- Radius scale -------------------------------------------------- */
+  --radius-xs: 10px;
   --radius-sm: 14px;
-  --font-sans: "Manrope", sans-serif;
-  --font-serif: "Cormorant Garamond", serif;
-  --shadow: 0 24px 70px rgba(35, 18, 10, 0.14);
-  --shadow-strong: 0 28px 80px rgba(24, 12, 8, 0.22);
-  --transition-fast: 180ms ease;
-  --transition-slow: 280ms ease;
-  --accent: #975338;
-  --accent-strong: #6e2d17;
-  --accent-soft: #d3a784;
-  --bg-base: #f4ece2;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+
+  /* ---- Icon system (line icons, warm stroke) ------------------------ */
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-stroke: 1.75;
+
+  /* ---- Motion guidelines -------------------------------------------- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.2, 0.92, 0.24, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 180ms;
+  --duration-medium: 260ms;
+  --duration-slow: 420ms;
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+  --transition-slow: var(--duration-medium) var(--ease-standard);
+
+  /* ======================================================================
+     COLOR — dark-first warm wood & candlelight (default theme)
+     Palette: brass/amber candle accent + walnut room + parchment ink.
+     ====================================================================== */
+  /* candlelight brass accent */
+  --accent: #e2a457;
+  --accent-strong: #c07c34;
+  --accent-soft: #f3c98d;
+  --on-accent: #21150b; /* dark ink for text/icons on the bright brass fill */
+
+  /* the room: walnut lit from above, deep shadow below */
+  --bg-top: #241a12;
+  --bg-base: #17110c;
+  --bg-bottom: #0e0a07;
+  --text: #f4e9d6;
+  --muted: #b7a284;
+  --line: rgba(240, 214, 178, 0.12);
+  --line-strong: rgba(240, 214, 178, 0.24);
+
+  /* surfaces — warm translucent timber */
+  --surface: rgba(41, 30, 21, 0.78);
+  --surface-strong: rgba(48, 36, 25, 0.93);
+  --surface-raised: rgba(255, 226, 187, 0.06);
+  --surface-muted: rgba(255, 226, 187, 0.04);
+  --surface-inset: rgba(255, 226, 187, 0.08);
+
+  /* composed backgrounds */
+  --hero-bg: linear-gradient(135deg, rgba(54, 40, 27, 0.96), rgba(33, 24, 16, 0.92));
+  --hero-glow: radial-gradient(circle, rgba(243, 201, 141, 0.2), transparent 68%);
+  --section-heading-bg: rgba(40, 30, 21, 0.9);
+  --stage-bg: linear-gradient(145deg, rgba(48, 36, 24, 0.96), rgba(30, 22, 15, 0.92));
+  --stage-glow: radial-gradient(circle, rgba(243, 201, 141, 0.14), transparent 72%);
+
+  /* component-level color tokens */
+  --panel-outline: 1px solid var(--line);
+  --chip-bg: rgba(255, 226, 187, 0.06);
+  --chip-border: rgba(240, 214, 178, 0.16);
+  --field-bg: rgba(255, 226, 187, 0.06);
+  --button-ghost-bg: rgba(255, 226, 187, 0.06);
+  --button-ghost-border: rgba(240, 214, 178, 0.18);
+  --badge-bg: rgba(226, 164, 87, 0.14);
+  --backdrop: rgba(8, 6, 4, 0.7);
+  --grid-line: rgba(255, 226, 187, 0.03);
+  --page-orb-a: rgba(243, 201, 141, 0.09);
+  --page-orb-b: rgba(140, 92, 52, 0.14);
+  --section-sheen: rgba(255, 236, 205, 0.06);
+
+  /* ---- Elevation system — warm shadow + candle bloom ---------------- */
+  --elevation-1: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --elevation-2: 0 12px 30px rgba(0, 0, 0, 0.34);
+  --elevation-3: 0 24px 62px rgba(0, 0, 0, 0.42);
+  --elevation-4: 0 34px 90px rgba(0, 0, 0, 0.52);
+  --glow-candle: 0 0 40px rgba(243, 201, 141, 0.12);
+  --shadow: var(--elevation-3);
+  --shadow-strong: var(--elevation-4);
+}
+
+/* ======================================================================
+   LIGHT THEME — warm daylight table (alternate)
+   ====================================================================== */
+body[data-theme="light"] {
+  color-scheme: light;
+  --accent: #a85c37;
+  --accent-strong: #7a3115;
+  --accent-soft: #dcae83;
+  --on-accent: #fff8f3; /* light text on the deep-brown fill */
   --bg-top: #fbf6ef;
+  --bg-base: #f4ece2;
   --bg-bottom: #e9dbca;
   --text: #24160f;
   --muted: #6f594b;
@@ -25,106 +147,90 @@
   --surface-muted: rgba(255, 252, 247, 0.64);
   --surface-inset: rgba(255, 255, 255, 0.72);
   --hero-bg: linear-gradient(135deg, rgba(255, 249, 241, 0.95), rgba(244, 228, 211, 0.84));
-  --hero-glow: radial-gradient(circle, rgba(151, 83, 56, 0.24), transparent 68%);
+  --hero-glow: radial-gradient(circle, rgba(168, 92, 55, 0.24), transparent 68%);
   --section-heading-bg: var(--surface);
-  --panel-outline: 1px solid var(--line);
   --chip-bg: rgba(255, 250, 245, 0.82);
   --chip-border: rgba(110, 45, 23, 0.14);
   --field-bg: rgba(255, 255, 255, 0.82);
   --button-ghost-bg: rgba(255, 251, 246, 0.78);
   --button-ghost-border: rgba(110, 45, 23, 0.18);
-  --badge-bg: rgba(151, 83, 56, 0.1);
+  --badge-bg: rgba(168, 92, 55, 0.1);
   --stage-bg: linear-gradient(145deg, rgba(255, 248, 239, 0.97), rgba(244, 229, 213, 0.92));
-  --stage-glow: radial-gradient(circle, rgba(151, 83, 56, 0.15), transparent 70%);
+  --stage-glow: radial-gradient(circle, rgba(168, 92, 55, 0.15), transparent 70%);
   --backdrop: rgba(43, 22, 12, 0.42);
   --grid-line: rgba(110, 74, 48, 0.04);
   --page-orb-a: rgba(255, 255, 255, 0.76);
-  --page-orb-b: rgba(211, 167, 132, 0.2);
+  --page-orb-b: rgba(220, 174, 131, 0.2);
   --section-sheen: rgba(255, 255, 255, 0.18);
+  --elevation-1: 0 2px 8px rgba(35, 18, 10, 0.08);
+  --elevation-2: 0 14px 34px rgba(35, 18, 10, 0.1);
+  --elevation-3: 0 24px 70px rgba(35, 18, 10, 0.14);
+  --elevation-4: 0 28px 80px rgba(24, 12, 8, 0.22);
+  --glow-candle: 0 0 34px rgba(168, 92, 55, 0.1);
 }
 
-body[data-theme="dark"] {
-  --bg-base: #140f12;
-  --bg-top: #1b171b;
-  --bg-bottom: #0f0c10;
-  --text: #f5ecdf;
-  --muted: #bcae9e;
-  --line: rgba(236, 214, 191, 0.12);
-  --line-strong: rgba(236, 214, 191, 0.24);
-  --surface: rgba(26, 22, 27, 0.78);
-  --surface-strong: rgba(31, 26, 32, 0.93);
-  --surface-raised: rgba(255, 255, 255, 0.06);
-  --surface-muted: rgba(255, 255, 255, 0.04);
-  --surface-inset: rgba(255, 255, 255, 0.08);
-  --hero-bg: linear-gradient(135deg, rgba(39, 30, 35, 0.96), rgba(28, 22, 28, 0.92));
-  --hero-glow: radial-gradient(circle, rgba(211, 167, 132, 0.18), transparent 68%);
-  --section-heading-bg: rgba(24, 21, 26, 0.88);
-  --chip-bg: rgba(255, 255, 255, 0.06);
-  --chip-border: rgba(236, 214, 191, 0.14);
-  --field-bg: rgba(255, 255, 255, 0.06);
-  --button-ghost-bg: rgba(255, 255, 255, 0.06);
-  --button-ghost-border: rgba(236, 214, 191, 0.16);
-  --badge-bg: rgba(211, 167, 132, 0.12);
-  --stage-bg: linear-gradient(145deg, rgba(29, 24, 30, 0.96), rgba(21, 18, 24, 0.92));
-  --stage-glow: radial-gradient(circle, rgba(211, 167, 132, 0.12), transparent 72%);
-  --backdrop: rgba(7, 6, 8, 0.68);
-  --grid-line: rgba(255, 255, 255, 0.025);
-  --page-orb-a: rgba(233, 201, 169, 0.08);
-  --page-orb-b: rgba(117, 81, 61, 0.12);
-  --section-sheen: rgba(255, 255, 255, 0.06);
-  --shadow: 0 28px 80px rgba(0, 0, 0, 0.36);
-  --shadow-strong: 0 32px 90px rgba(0, 0, 0, 0.46);
-}
-
-body[data-theme="dark"][data-page="home"] {
-  --accent: #c97445;
-  --accent-strong: #a3461b;
-  --accent-soft: #efb48a;
-}
-
-body[data-theme="dark"][data-page="browse"] {
-  --accent: #c67a3f;
-  --accent-strong: #964b1f;
-  --accent-soft: #e5b486;
-}
-
-body[data-theme="dark"][data-page="random"] {
-  --accent: #d07b49;
-  --accent-strong: #a3481b;
-  --accent-soft: #ebb080;
-}
-
+/* ----------------------------------------------------------------------
+   Per-page accent — one warm family, subtly shifted so each room of the
+   app has its own candle without breaking the cohesive palette.
+   ---------------------------------------------------------------------- */
 body[data-page="home"] {
-  --accent: #985132;
-  --accent-strong: #6f2810;
-  --accent-soft: #d59e76;
-  --hero-bg: linear-gradient(132deg, color-mix(in srgb, var(--surface-strong) 72%, rgba(255, 255, 255, 0.16)), color-mix(in srgb, var(--accent-soft) 22%, var(--surface) 78%));
+  --accent: #e6ac5e;
+  --accent-strong: #c68136;
+  --accent-soft: #f5cf94;
+  --hero-bg: linear-gradient(132deg, color-mix(in srgb, var(--surface-strong) 72%, rgba(255, 236, 205, 0.1)), color-mix(in srgb, var(--accent-soft) 22%, var(--surface) 78%));
 }
 
 body[data-page="browse"] {
+  --accent: #dda054;
+  --accent-strong: #b9762f;
+  --accent-soft: #f0c489;
+}
+
+body[data-page="archive"] {
+  --accent: #cbaa72;
+  --accent-strong: #9c7c46;
+  --accent-soft: #e6cfa0;
+  --hero-bg: linear-gradient(135deg, color-mix(in srgb, var(--surface-strong) 82%, rgba(255, 236, 205, 0.06)), color-mix(in srgb, var(--accent-soft) 20%, var(--surface) 80%));
+  --stage-bg: linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 90%, rgba(255, 236, 205, 0.06)), color-mix(in srgb, var(--accent-soft) 18%, var(--surface) 82%));
+}
+
+body[data-page="random"] {
+  --accent: #e79a55;
+  --accent-strong: #bd6a2e;
+  --accent-soft: #f2be86;
+}
+
+body[data-page="settings"] {
+  --accent: #d0a25f;
+  --accent-strong: #a1763a;
+  --accent-soft: #ecca92;
+}
+
+/* Light-theme per-page accents (deeper for daylight contrast) */
+body[data-theme="light"][data-page="home"] {
+  --accent: #a85c37;
+  --accent-strong: #6f2810;
+  --accent-soft: #d59e76;
+}
+body[data-theme="light"][data-page="browse"] {
   --accent: #8f5428;
   --accent-strong: #693314;
   --accent-soft: #cfa87b;
 }
-
-body[data-page="archive"] {
-  --accent: #5d6d74;
-  --accent-strong: #3b4950;
-  --accent-soft: #a8bac0;
-  --hero-bg: linear-gradient(135deg, color-mix(in srgb, var(--surface-strong) 82%, rgba(255, 255, 255, 0.08)), color-mix(in srgb, var(--accent-soft) 20%, var(--surface) 80%));
-  --stage-bg: linear-gradient(145deg, color-mix(in srgb, var(--surface-strong) 90%, rgba(255, 255, 255, 0.08)), color-mix(in srgb, var(--accent-soft) 18%, var(--surface) 82%));
+body[data-theme="light"][data-page="archive"] {
+  --accent: #7c6a3e;
+  --accent-strong: #574a28;
+  --accent-soft: #c3ad7e;
 }
-
-body[data-page="random"] {
+body[data-theme="light"][data-page="random"] {
   --accent: #b35e2f;
   --accent-strong: #7a2e10;
   --accent-soft: #d8a06a;
 }
-
-body[data-page="settings"] {
-  --accent: #39707a;
-  --accent-strong: #214b53;
-  --accent-soft: #96bcc0;
+body[data-theme="light"][data-page="settings"] {
+  --accent: #93662f;
+  --accent-strong: #6a4718;
+  --accent-soft: #cdac72;
 }
 
 * { box-sizing: border-box; }
@@ -135,9 +241,11 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   background:
-    radial-gradient(circle at top left, var(--page-orb-a), transparent 30%),
+    radial-gradient(120% 80% at 50% -10%, var(--page-orb-a), transparent 46%),
     radial-gradient(circle at top right, var(--page-orb-b), transparent 24%),
+    radial-gradient(140% 120% at 50% 120%, var(--bg-bottom), transparent 60%),
     linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 48%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
   transition: background var(--transition-slow), color var(--transition-fast);
 }
 
@@ -176,9 +284,9 @@ body::after {
 
 .page-shell {
   position: relative;
-  width: min(1440px, calc(100vw - 24px));
+  width: min(1440px, calc(100vw - var(--space-6)));
   margin: 0 auto;
-  padding: 24px 0 48px;
+  padding: var(--space-6) 0 var(--space-12);
 }
 
 .topbar-shell {
@@ -328,7 +436,7 @@ body::after {
 }
 
 .theme-toggle__button.is-active {
-  color: #fffaf6;
+  color: var(--on-accent);
 }
 
 .theme-toggle__button:not(.is-active) {
@@ -418,10 +526,10 @@ html[lang="es"] .brand-title {
 }
 
 .eyebrow {
-  margin: 0 0 8px;
-  font-size: 0.74rem;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2xs);
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -512,9 +620,18 @@ html[lang="es"] .brand-title {
 }
 
 .button--primary {
-  color: #fff8f3;
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--accent-strong) 28%, transparent);
+  color: #21150b;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+  box-shadow:
+    var(--elevation-2),
+    0 10px 24px color-mix(in srgb, var(--accent) 34%, transparent);
+  text-shadow: 0 1px 0 rgba(255, 246, 232, 0.35);
+}
+
+.button--primary:hover {
+  box-shadow:
+    var(--elevation-3),
+    0 0 26px color-mix(in srgb, var(--accent-soft) 40%, transparent);
 }
 
 .button--ghost {
@@ -1262,7 +1379,7 @@ body[data-page="random"] .random-history-card {
 }
 
 .choice-toggle__button.is-active {
-  color: #fffaf6;
+  color: var(--on-accent);
 }
 
 .choice-toggle__button:not(.is-active) {
@@ -1527,14 +1644,14 @@ body[data-theme="dark"] .segment-button {
 }
 .segment-button.is-active,
 .chip--active {
-  color: #fffaf6;
+  color: var(--on-accent);
   border-color: transparent;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
 }
 
 body[data-theme="dark"] .segment-button.is-active,
 body[data-theme="dark"] .chip--active {
-  color: #fffaf6;
+  color: var(--on-accent);
   border-color: color-mix(in srgb, white 14%, var(--accent) 86%);
   box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
   text-shadow: 0 1px 1px rgba(52, 22, 8, 0.28);
@@ -1544,7 +1661,7 @@ body[data-theme="dark"] .chip--active {
   background: transparent;
 }
 .filter-control .segment-button.is-active {
-  color: #fff7f0;
+  color: var(--on-accent);
   border-color: transparent;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   box-shadow: 0 8px 18px rgba(108, 40, 19, 0.18);
@@ -1623,7 +1740,7 @@ body[data-theme="dark"] .chip--active {
 }
 
 .view-toggle__button.is-active {
-  color: #fffaf6;
+  color: var(--on-accent);
 }
 
 .view-toggle__button:not(.is-active) {
@@ -1708,7 +1825,7 @@ body[data-theme="dark"] .view-toggle__track {
 }
 
 .sort-direction-toggle__button.is-active {
-  color: #fffaf6;
+  color: var(--on-accent);
 }
 
 .sort-direction-toggle__button:not(.is-active) {
@@ -1792,7 +1909,7 @@ body[data-theme="dark"] .sort-direction-toggle__track {
 }
 
 .language-toggle__button.is-active {
-  color: #fffaf6;
+  color: var(--on-accent);
 }
 
 .language-toggle__button:not(.is-active) {
@@ -1923,7 +2040,7 @@ body[data-theme="dark"] .game-card--new {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, white 12%, var(--accent) 88%);
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, rgba(255, 255, 255, 0.16)), var(--accent-strong));
-  color: #fffaf6;
+  color: var(--on-accent);
   box-shadow: 0 10px 22px color-mix(in srgb, var(--accent-strong) 26%, transparent);
   font-size: 0.72rem;
   font-weight: 800;

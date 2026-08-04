@@ -1,0 +1,27 @@
+{
+  "name": "Ludoteca de Ale",
+  "short_name": "Ludoteca",
+  "description": "Colección de juegos de mesa con filtros avanzados, recomendaciones y selección aleatoria.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17110c",
+  "theme_color": "#17110c",
+  "categories": ["games", "entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512 any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512 any",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
